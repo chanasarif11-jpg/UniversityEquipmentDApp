@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabLedger: equipment lending</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+<header class="board">
+  <nav><a class="brand" href="#">LabLedger</a><a href="#shelf">Equipment</a><a href="#desk">My desk</a><a href="#proof">Receipt</a><button id="connect" class="gold">Connect wallet</button></nav>
+  <h1>Borrow the kit. Bring it back. Get your deposit.</h1>
+  <p>Air University lab equipment, lent against a refundable 0.07 ETH deposit.</p>
+  <ul class="rules"><li><b>0.07 ETH</b>deposit</li><li><b>3 minutes</b>loan period</li><li><b>0.007 ETH</b>per started late minute, up to 0.07</li></ul>
+</header>
+<main>
+  <section class="setup">
+    <label for="address">Contract address</label><input id="address" placeholder="0x… paste from Remix" spellcheck="false">
+    <dl><div><dt>Wallet</dt><dd id="wallet">Not connected</dd></div><div><dt>Network</dt><dd id="network">None</dd></div><div><dt>Balance</dt><dd id="balance">0 ETH</dd></div><div><dt>Role</dt><dd id="role">Visitor</dd></div></dl>
+  </section>
+  <section id="shelf">
+    <div class="head"><h2>Equipment shelf</h2><div id="filters"><button data-f="-1" class="on">All</button><button data-f="0">Available</button><button data-f="1">Borrowed</button><button data-f="2">Returning</button></div></div>
+    <div id="items"><p class="empty">Paste your contract address and connect your wallet to see the shelf.</p></div>
+  </section>
+  <section id="desk" class="two">
+    <div class="panel"><h2>Your refund</h2><output id="refund">0 ETH</output><p>Refunds appear after the admin confirms your return.</p><button id="getRefund" class="solid" disabled>Withdraw refund</button></div>
+    <div class="panel admin"><h2>Admin desk</h2><form id="add"><input id="name" maxlength="80" placeholder="e.g. Raspberry Pi 5 Kit" aria-label="Equipment name" required><button class="solid">Add item</button></form><output id="penalties">0 ETH</output><p>Collected late penalties</p><button id="getPenalties" disabled>Withdraw penalties</button></div>
+  </section>
+  <section id="proof" class="panel"><div class="head"><h2>Last transaction receipt</h2><button id="copy" disabled>Copy receipt</button></div><pre id="receipt">Your next transaction’s hash, block, gas, value, input data, selector and event logs appear here.</pre></section>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dialog"><form method="dialog"><h3 id="dTitle"></h3><dl id="dRows"></dl><input id="dInput" maxlength="80" aria-label="Corrected name"><menu><button value="no" formnovalidate>Cancel</button><button value="yes" class="solid" id="dOk"></button></menu></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
